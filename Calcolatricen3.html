@@ -1,0 +1,54 @@
+function addizione(primoNumero, secondoNumero) {
+    return primoNumero + secondoNumero;
+}
+
+function sottrazione(primoNumero, secondoNumero) {
+    return primoNumero - secondoNumero;
+}
+
+function moltiplicazione(primoNumero, secondoNumero) {
+    return primoNumero * secondoNumero;
+}
+
+function divisione(primoNumero, secondoNumero) {
+    return primoNumero / secondoNumero;
+}
+
+function main() {
+    console.log("CALCOLATRICE!!!");
+
+    let primoNumero = parseFloat(prompt("Inserisci il primo numero\n"));
+    let secondoNumero = parseFloat(prompt("Inserisci il secondo numero\n"));
+
+    while (true) {
+        console.log("Cosa vuoi fare?");
+        console.log("+) addizione");
+        console.log("-) sottrazione");
+        console.log("*) moltiplicazione");
+        console.log("/) divisione");
+
+        let scelta = prompt("0) esci\n");
+
+        switch (scelta) {
+            case "+":
+                console.log(`${primoNumero} + ${secondoNumero} = ${addizione(primoNumero, secondoNumero)}`);
+                break;
+            case "-":
+                console.log(`${primoNumero} - ${secondoNumero} = ${sottrazione(primoNumero, secondoNumero)}`);
+                break;
+            case "*":
+                console.log(`${primoNumero} * ${secondoNumero} = ${moltiplicazione(primoNumero, secondoNumero)}`);
+                break;
+            case "/":
+                console.log(`${primoNumero} / ${secondoNumero} = ${divisione(primoNumero, secondoNumero)}`);
+                break;
+        }
+
+        if (scelta === "0") {
+            console.log("Uscita in corso...");
+            break;
+        }
+    }
+}
+
+main();

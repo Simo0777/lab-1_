@@ -1,0 +1,63 @@
+function addizione(numero1, numero2) {
+    return numero1 + numero2;
+}
+
+function sottrazione(numero1, numero2) {
+    return numero1 - numero2;
+}
+
+function moltiplicazione(numero1, numero2) {
+    return numero1 * numero2;
+}
+
+function divisione(numero1, numero2) {
+    if (numero2 === 0) {
+        return "Errore: divisione per zero";
+    }
+    return numero1 / numero2;
+}
+
+function main() {
+    console.log("=== CALCOLATRICE ===");
+
+    let primoNumero = parseFloat(prompt("Inserisci il primo numero:"));
+    let secondoNumero = parseFloat(prompt("Inserisci il secondo numero:"));
+
+    if (isNaN(primoNumero) || isNaN(secondoNumero)) {
+        console.log("Errore: inserisci solo numeri validi.");
+        return;
+    }
+
+    while (true) {
+        console.log("\nCosa vuoi fare?");
+        console.log("+) addizione");
+        console.log("-) sottrazione");
+        console.log("*) moltiplicazione");
+        console.log("/) divisione");
+        console.log("0) esci");
+
+        let sceltaOperazione = prompt("Scelta:");
+
+        switch (sceltaOperazione) {
+            case "+":
+                console.log(`${primoNumero} + ${secondoNumero} = ${addizione(primoNumero, secondoNumero)}`);
+                break;
+            case "-":
+                console.log(`${primoNumero} - ${secondoNumero} = ${sottrazione(primoNumero, secondoNumero)}`);
+                break;
+            case "*":
+                console.log(`${primoNumero} * ${secondoNumero} = ${moltiplicazione(primoNumero, secondoNumero)}`);
+                break;
+            case "/":
+                console.log(`${primoNumero} / ${secondoNumero} = ${divisione(primoNumero, secondoNumero)}`);
+                break;
+            case "0":
+                console.log("Uscita in corso...");
+                return;
+            default:
+                console.log("Operazione non valida.");
+        }
+    }
+}
+
+main();
